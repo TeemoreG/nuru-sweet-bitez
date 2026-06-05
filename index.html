@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>NURU Sweet Bitez — Order Online | Food is our Passion</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --orange: #ff7b00;
+  --orange-light: #ff9a3c;
+  --orange-dim: rgba(255, 123, 0, 0.12);
+  --cream: #fff9f0;
+  --white: #ffffff;
+  --gray-50: #faf9f6;
+  --gray-100: #f3f1ed;
+  --gray-200: #e8e5df;
+  --gray-300: #d6d2c8;
+  --gray-600: #7a7468;
+  --gray-700: #5c584f;
+  --gray-800: #3d3a33;
+  --gray-900: #1f1e1a;
+  --green: #2e7d32;
+  --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+  --card-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+  --radius-md: 16px;
+}
+
+body {
+  background: var(--gray-50);
+  font-family: 'Inter', sans-serif;
+  color: var(--gray-800);
+  padding-bottom: 80px;
+}
+
+/* Header */
+.app-header {
+  background: var(--white);
+  padding: 14px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-img {
+  height: 48px;
+  width: auto;
+  border-radius: 14px;
+  background: var(--white);
+  object-fit: contain;
+}
+.logo-text {
+  font-family: 'Space Grotesk', monospace;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--gray-800);
+}
+.logo-text span {
+  color: var(--orange);
+}
+.cart-icon {
+  position: relative;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--gray-600);
+  transition: all 0.2s;
+}
+.cart-icon:hover {
+  background: var(--orange-dim);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--orange);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero Banner with Pilau Special Background */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.5) 100%), 
+              url('https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655341/pngtree-beef-biryani-png-image_20716261_fkexso.png');
+  background-size: cover;
+  background-position: center 40%;
+  padding: 48px 5% 52px;
+  color: white;
+}
+.hero-banner h1 {
+  font-family: 'Space Grotesk', monospace;
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero-banner h1 span {
+  color: #ffcc80;
+}
+.hero-banner p {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin-bottom: 24px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  font-weight: 500;
+}
+.delivery-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Kitchen status - simple inline text */
+.kitchen-status {
+  padding: 14px 5% 8px;
+  font-size: 0.8rem;
+  color: var(--gray-700);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--gray-200);
+  background: white;
+  margin-bottom: 8px;
+}
+.kitchen-dot {
+  width: 8px;
+  height: 8px;
+  background: #2ecc71;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.4; transform: scale(0.8); }
+}
+.kitchen-status span {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+/* Category tabs */
+.categories-tabs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 16px 5%;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.category-tab {
+  background: white;
+  border: 1px solid var(--gray-200);
+  padding: 8px 22px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--gray-600);
+}
+.category-tab.active {
+  background: var(--orange);
+  color: white;
+  border-color: var(--orange);
+}
+.category-tab:hover:not(.active) {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Menu grid - exactly 2 columns */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 8px 5% 30px;
+}
+@media (min-width: 768px) {
+  .menu-grid {
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .categories-tabs, .info-grid, .hero-banner, .kitchen-status {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-banner {
+    border-radius: 28px;
+    margin-top: 16px;
+  }
+}
+
+.menu-item {
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: all 0.25s ease;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+}
+.menu-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+  box-shadow: var(--card-hover);
+}
+.menu-item-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+  background: var(--gray-100);
+}
+.item-info {
+  padding: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.item-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.item-price {
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.item-desc {
+  font-size: 0.65rem;
+  color: var(--gray-600);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.qty-selector {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.qty-select {
+  padding: 6px 8px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex: 1;
+}
+.add-btn {
+  background: var(--orange-dim);
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.add-btn:hover {
+  background: var(--orange);
+  color: white;
+}
+
+/* Info cards */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 0 5%;
+  margin: 20px 0;
+}
+.info-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--card-shadow);
+}
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.info-row:last-child {
+  border: none;
+}
+.info-row i {
+  width: 32px;
+  color: var(--orange);
+  font-size: 22px;
+}
+.info-row strong {
+  font-size: 0.9rem;
+}
+.info-row small {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+}
+
+/* Cart Drawer */
+.cart-drawer {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 28px 28px 0 0;
+  z-index: 300;
+  transition: bottom 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  max-height: 80vh;
+  overflow-y: auto;
+  border-top: 3px solid var(--orange);
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.1);
+}
+.cart-drawer.open {
+  bottom: 0;
+}
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--gray-200);
+  font-weight: 700;
+}
+.cart-items {
+  padding: 12px 16px;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.cart-item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.cart-item-price {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.cart-qty button {
+  width: 32px;
+  height: 32px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.2s;
+}
+.cart-qty button:hover {
+  background: var(--orange-dim);
+  border-color: var(--orange);
+}
+.cart-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--gray-200);
+  background: var(--gray-50);
+}
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.cart-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.btn-checkout {
+  flex: 2;
+  padding: 14px;
+  background: var(--orange);
+  border: none;
+  border-radius: 60px;
+  font-weight: 800;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-checkout:hover {
+  background: #e56700;
+}
+.btn-clear {
+  flex: 1;
+  padding: 14px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: 60px;
+  font-weight: 700;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-clear:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 250;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* FAB WhatsApp */
+.fab-order {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  background: #25D366;
+  width: 56px;
+  height: 56px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+  z-index: 150;
+  transition: 0.2s;
+  text-decoration: none;
+  color: white;
+}
+.fab-order:hover {
+  transform: scale(1.05);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 5% 22px;
+  border-top: 1px solid var(--gray-200);
+  z-index: 100;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--gray-600);
+  font-size: 0.7rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.nav-item.active {
+  color: var(--orange);
+}
+.nav-item i {
+  font-size: 22px;
+}
+
+#toastMsg {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gray-800);
+  color: white;
+  border: 1px solid var(--orange);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  z-index: 400;
+  opacity: 0;
+  transition: 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+footer {
+  background: var(--gray-100);
+  padding: 24px 5%;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--gray-600);
+  border-top: 1px solid var(--gray-200);
+  margin-top: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray-600);
+  grid-column: span 2;
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <a class="logo" href="#">
+    <img class="logo-img" src="https://i.postimg.cc/2SXMdkfB/nuru-logo.png" alt="NURU Sweet Bitez" onerror="this.src='https://placehold.co/48x48/ff7b00/white?text=NSB'">
+    <div class="logo-text">NURU<span>Sweet Bitez</span></div>
+  </a>
+  <div class="cart-icon" onclick="openCartDrawer()">
+    <i class="ph ph-shopping-bag"></i>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+</div>
+
+<!-- Hero with Pilau Special image background -->
+<div class="hero-banner">
+  <h1>Food is our <span>Passion</span></h1>
+  <p>Fresh, homemade Kenyan meals • Kamakis - Gatonga</p>
+  <div class="delivery-note">
+    <i class="ph ph-truck"></i> Free delivery above KES 500 | 6AM to 11PM
+  </div>
+</div>
+
+<!-- Simple kitchen status line -->
+<div class="kitchen-status">
+  <i class="ph ph-flame" style="color: #ff7b00;"></i> <span>Kitchen active</span> — Ready in 15-25 min
+  <span class="kitchen-dot"></span>
+</div>
+
+<div class="categories-tabs" id="categoryTabs">
+  <div class="category-tab active" data-cat="rice">Rice</div>
+  <div class="category-tab" data-cat="ugali">Ugali</div>
+  <div class="category-tab" data-cat="chapati">Chapati</div>
+  <div class="category-tab" data-cat="snacks">Snacks</div>
+  <div class="category-tab" data-cat="specials">Specials</div>
+  <div class="category-tab" data-cat="mayai">Mayai</div>
+  <div class="category-tab" data-cat="drinks">Drinks</div>
+</div>
+
+<div class="menu-grid" id="menuGrid"></div>
+
+<div class="info-grid">
+  <div class="info-card">
+    <div class="info-row"><i class="ph ph-map-pin"></i><div><strong>Kamakis - Gatonga</strong><br><small>Near Bwanamke Stage</small></div></div>
+    <div class="info-row"><i class="ph ph-phone-call"></i><div><strong>Call or WhatsApp</strong><br><small>0140786109</small></div></div>
+    <div class="info-row"><i class="ph ph-clock"></i><div><strong>Open Daily</strong><br><small>6:00 AM to 11:00 PM</small></div></div>
+  </div>
+  <div class="info-card">
+    <div class="info-row"><i class="ph ph-truck"></i><div><strong>Delivery Zones</strong><br><small>Kamakis, Gatonga, Ruiru, Eastern Bypass</small></div></div>
+    <div class="info-row"><i class="ph ph-whatsapp-logo"></i><div><strong>WhatsApp Orders</strong><br><small>Tap green button or +254 140 786109</small></div></div>
+  </div>
+</div>
+
+<footer>
+  <p>NURU Sweet Bitez — Food is our Passion</p>
+  <p>Authentic Kenyan cuisine • Fresh daily</p>
+</footer>
+
+<div class="bottom-nav">
+  <div class="nav-item active"><i class="ph ph-house"></i><span>Home</span></div>
+  <div class="nav-item" onclick="openCartDrawer()"><i class="ph ph-shopping-bag"></i><span>Cart</span></div>
+  <div class="nav-item" onclick="window.location.href='tel:0140786109'"><i class="ph ph-phone-call"></i><span>Call</span></div>
+</div>
+
+<a href="https://wa.me/254140786109" class="fab-order" target="_blank"><i class="ph ph-whatsapp-logo" style="font-size: 28px;"></i></a>
+
+<div class="overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><span>Your Order</span><button class="cart-icon" onclick="closeCartDrawer()" style="width:36px;height:36px;"><i class="ph ph-x"></i></button></div>
+  <div class="cart-items" id="cartItemsList"><div style="text-align:center;padding:40px;">Cart is empty</div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total"><span>Total</span><span id="cartTotalAmount">KES 0</span></div>
+    <div class="cart-actions">
+      <button class="btn-checkout" onclick="checkoutViaWhatsApp()">Order via WhatsApp</button>
+      <button class="btn-clear" onclick="clearCart()"><i class="ph ph-trash"></i> Clear</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastMsg">Added to cart</div>
+
+<script>
+  // Complete NURU Sweet Bitez Menu Data with Cloudinary Images
+  const menuData = {
+    rice: [
+      { name: "Pilau plain", price: 180, desc: "Fragrant spiced rice", image: "https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655249/pilau_zihsuv.webp" },
+      { name: "Pilau special", price: 280, desc: "Pilau with extra meat", image: "https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655341/pngtree-beef-biryani-png-image_20716261_fkexso.png" },
+      { name: "Rice beans", price: 110, desc: "Rice with bean stew", image: "https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655388/7642d104a08a0307bce04d17ce2157dd6778c80b_sirh3c.jpg" },
+      { name: "Rice cabbage", price: 80, desc: "Stir-fried cabbage", image: "https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655705/201310-xl-cabbage-fried-rice-2000-0c70c29937194d90bb0b00317e622f06_crcsmq.jpg" },
+      { name: "Rice kamande", price: 140, desc: "Rice with kamande stew", image: "" },
+      { name: "Rice matumbo", price: 160, desc: "Tripe stew", image: "https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655869/Priscillas-Instagram-photo_-Matumbo-wet-fry-and_E2_80_A6-1_tflbjs.jpg" },
+      { name: "Rice mayai", price: 110, desc: "Rice with fried eggs", image: "" },
+      { name: "Rice minji", price: 120, desc: "Rice with green peas", image: "https://res.cloudinary.com/dzhcgnmme/image/upload/q_auto/f_auto/v1780655902/788f114cbf4beeac2307109ac7c1e405_wo7tub.jpg" },
+      { name: "Rice ndengu", price: 110, desc: "Rice with green grams", image: "" },
+      { name: "Rice nyama", price: 180, desc: "Rice with meat stew", image: "" },
+      { name: "Rice plain", price: 50, desc: "Plain steamed rice", image: "" },
+      { name: "Rice soup", price: 80, desc: "Rice with soup", image: "" },
+      { name: "Rice sukuma", price: 70, desc: "Rice with sukuma wiki", image: "" }
+    ],
+    ugali: [
+      { name: "Ugali nyama", price: 180, desc: "Ugali with meat", image: "" },
+      { name: "Ugali cabbage", price: 80, desc: "Ugali with cabbage", image: "" },
+      { name: "Ugali mayai", price: 130, desc: "Ugali with eggs", image: "" },
+      { name: "Ugali beans", price: 90, desc: "Ugali with beans", image: "" },
+      { name: "Ugali wet chicken", price: 100, desc: "Ugali with chicken stew", image: "" },
+      { name: "Ugali matumbo", price: 160, desc: "Ugali with tripe", image: "" },
+      { name: "Ugali minji", price: 100, desc: "Ugali with green peas", image: "" },
+      { name: "Ugali ndengu", price: 100, desc: "Ugali with green grams", image: "" },
+      { name: "Ugali plain", price: 50, desc: "Ugali only", image: "" },
+      { name: "Ugali sukuma", price: 70, desc: "Ugali with sukuma wiki", image: "" }
+    ],
+    chapati: [
+      { name: "Chapati bean", price: 100, desc: "Chapati with beans", image: "" },
+      { name: "Chapati bag", price: 80, desc: "Chapati with mixed vegetables", image: "" },
+      { name: "Chapati choma", price: 50, desc: "Plain chapati", image: "" },
+      { name: "Chapati kamande", price: 140, desc: "Chapati with kamande", image: "" },
+      { name: "Chapati matumbo", price: 150, desc: "Chapati with tripe", image: "" },
+      { name: "Chapati minji", price: 110, desc: "Chapati with green peas", image: "" },
+      { name: "Chapati ndengu", price: 100, desc: "Chapati with green grams", image: "" },
+      { name: "Chapati nyama", price: 170, desc: "Chapati with meat", image: "" },
+      { name: "Chapati plain", price: 20, desc: "Plain chapati", image: "" },
+      { name: "Chapati sukuma", price: 60, desc: "Chapati with sukuma wiki", image: "" },
+      { name: "Chapati wet chicken", price: 440, desc: "Chapati with chicken stew", image: "" }
+    ],
+    snacks: [
+      { name: "Samosa nyama", price: 30, desc: "Meat samosa", image: "" },
+      { name: "Samosa ndengu", price: 10, desc: "Lentil samosa", image: "" },
+      { name: "Sausage", price: 50, desc: "Beef sausage", image: "" },
+      { name: "Smokie", price: 40, desc: "Smokie sausage", image: "" },
+      { name: "Ndazi", price: 10, desc: "Swahili donut", image: "" },
+      { name: "Chips masala", price: 150, desc: "Spiced fries", image: "" },
+      { name: "Chips nyama", price: 230, desc: "Chips with meat", image: "" },
+      { name: "Chips regular L", price: 100, desc: "Large fries", image: "" },
+      { name: "Chips regular S", price: 50, desc: "Small fries", image: "" }
+    ],
+    specials: [
+      { name: "Githeri", price: 80, desc: "Maize and beans", image: "" },
+      { name: "Kamande", price: 90, desc: "Kamande stew", image: "" },
+      { name: "Mboga kienyeji", price: 50, desc: "Traditional vegetables", image: "" },
+      { name: "Matumbo", price: 110, desc: "Tripe stew", image: "" },
+      { name: "Minji", price: 70, desc: "Green peas stew", image: "" },
+      { name: "Mukimo", price: 90, desc: "Mashed potatoes with greens", image: "" },
+      { name: "Ndengu", price: 70, desc: "Green grams", image: "" },
+      { name: "Cabbage", price: 30, desc: "Stir-fried cabbage", image: "" },
+      { name: "Beans", price: 60, desc: "Bean stew", image: "" },
+      { name: "Soup", price: 30, desc: "Hot soup", image: "" },
+      { name: "Sukuma", price: 30, desc: "Sukuma wiki", image: "" },
+      { name: "Nyama plain fry", price: 130, desc: "Fried meat", image: "" },
+      { name: "Quarter chicken", price: 180, desc: "Quarter grilled chicken", image: "" },
+      { name: "Half chicken", price: 360, desc: "Half grilled chicken", image: "" },
+      { name: "Full chicken", price: 720, desc: "Whole grilled chicken", image: "" }
+    ],
+    mayai: [
+      { name: "Mayai fry", price: 60, desc: "Scrambled egg", image: "" },
+      { name: "Mayai boiled", price: 40, desc: "Boiled egg", image: "" },
+      { name: "Mayai omelette", price: 100, desc: "Omelette", image: "" }
+    ],
+    drinks: [
+      { name: "Chai special", price: 50, desc: "Spiced tea", image: "" },
+      { name: "Black tea", price: 40, desc: "Plain tea", image: "" },
+      { name: "Chai mug", price: 30, desc: "Small mug tea", image: "" },
+      { name: "Black coffee", price: 50, desc: "Black coffee", image: "" },
+      { name: "White coffee", price: 50, desc: "Coffee with milk", image: "" },
+      { name: "Hot milk", price: 50, desc: "Warm milk", image: "" },
+      { name: "Hot chocolate", price: 50, desc: "Hot chocolate", image: "" },
+      { name: "Soda 300ml", price: 60, desc: "Soft drink small", image: "" },
+      { name: "Soda 500ml", price: 80, desc: "Soft drink large", image: "" }
+    ]
+  };
+
+  let cart = JSON.parse(localStorage.getItem('nuru_cart') || '{}');
+  let activeCategory = 'rice';
+
+  function escapeHtml(str) { 
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function renderMenu() {
+    const items = menuData[activeCategory] || [];
+    const grid = document.getElementById('menuGrid');
+    if (items.length === 0) {
+      grid.innerHTML = '<div class="empty-state"><i class="ph ph-bowl-food"></i><p>No items in this category</p></div>';
+      return;
+    }
+    grid.innerHTML = items.map(function(item) {
+      const hasImage = item.image && item.image.trim() !== '';
+      const imageHtml = hasImage 
+        ? '<img class="menu-item-image" src="' + item.image + '" alt="' + escapeHtml(item.name) + '" loading="lazy" onerror="this.style.display=\'none\'">'
+        : '';
+      let qtyOptions = '';
+      for (let q = 1; q <= 6; q++) qtyOptions += '<option value="' + q + '">' + q + '</option>';
+      const itemId = activeCategory + '_' + item.name.replace(/\s/g, '_');
+      return '<div class="menu-item">' +
+        imageHtml +
+        '<div class="item-info">' +
+          '<div class="item-name"><span>' + escapeHtml(item.name) + '</span><span class="item-price">KES ' + item.price + '</span></div>' +
+          '<div class="item-desc">' + escapeHtml(item.desc) + '</div>' +
+          '<div class="qty-selector">' +
+            '<select id="qty_' + itemId + '" class="qty-select">' + qtyOptions + '</select>' +
+            '<div class="add-btn" onclick="addToCart(\'' + escapeHtml(item.name).replace(/'/g, "\\'") + '\', ' + item.price + ', \'' + activeCategory + '\')">' +
+              '<i class="ph ph-plus-circle"></i> Add</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function addToCart(name, price, category) {
+    const id = category + '_' + name.replace(/\s/g, '_');
+    const qtySelect = document.getElementById('qty_' + id);
+    let quantity = qtySelect ? parseInt(qtySelect.value) : 1;
+    if (cart[id]) cart[id].qty += quantity;
+    else cart[id] = { id, name, price, qty: quantity, category };
+    localStorage.setItem('nuru_cart', JSON.stringify(cart));
+    updateCartUI();
+    showToast(quantity + 'x ' + name + ' added');
+  }
+
+  function updateCartUI() {
+    const items = Object.values(cart);
+    let totalQty = items.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').innerText = totalQty;
+    const cartContainer = document.getElementById('cartItemsList');
+    const footer = document.getElementById('cartFooter');
+    if (items.length === 0) {
+      cartContainer.innerHTML = '<div style="text-align:center;padding:40px;color:#7a7468;">Your cart is empty<br><small>Add delicious meals from the menu</small></div>';
+      footer.style.display = 'none';
+      return;
+    }
+    footer.style.display = 'block';
+    let subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('cartTotalAmount').innerHTML = 'KES ' + subtotal.toLocaleString();
+    cartContainer.innerHTML = items.map(item => `
+      <div class="cart-item">
+        <div>
+          <div class="cart-item-name">${escapeHtml(item.name)} <span style="color:var(--orange);">x${item.qty}</span></div>
+          <div class="cart-item-price">KES ${(item.price * item.qty).toLocaleString()}</div>
+          <div class="cart-qty">
+            <button onclick="modifyQty('${item.id}', -1)">-</button>
+            <span style="min-width:28px;text-align:center;">${item.qty}</span>
+            <button onclick="modifyQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function modifyQty(id, delta) {
+    if (cart[id]) {
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      localStorage.setItem('nuru_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+  }
+
+  function clearCart() {
+    if (Object.keys(cart).length === 0) return;
+    if (confirm('Remove all items from your cart?')) {
+      cart = {};
+      localStorage.setItem('nuru_cart', JSON.stringify(cart));
+      updateCartUI();
+      showToast('Cart cleared');
+    }
+  }
+
+  function checkoutViaWhatsApp() {
+    const items = Object.values(cart);
+    if (items.length === 0) { showToast("Cart is empty"); return; }
+    let message = "NURU SWEET BITEZ ORDER\n";
+    let total = 0;
+    items.forEach(i => {
+      message += i.name + " x " + i.qty + " = KES " + (i.price * i.qty) + "\n";
+      total += i.price * i.qty;
+    });
+    message += "\nTotal: KES " + total;
+    message += "\n\nDelivery: Kamakis, Gatonga";
+    message += "\nPhone: 0140786109";
+    message += "\n\nPlease send your delivery location and payment method. Thank you!";
+    window.open('https://wa.me/254140786109?text=' + encodeURIComponent(message), '_blank');
+    showToast("Opening WhatsApp");
+  }
+
+  function openCartDrawer() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+  }
+  function closeCartDrawer() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toastMsg');
+    t.innerText = msg;
+    t.style.opacity = '1';
+    setTimeout(() => t.style.opacity = '0', 2000);
+  }
+
+  // Category tabs
+  const tabs = document.querySelectorAll('.category-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeCategory = tab.getAttribute('data-cat');
+      renderMenu();
+    });
+  });
+
+  window.addToCart = addToCart;
+  window.modifyQty = modifyQty;
+  window.openCartDrawer = openCartDrawer;
+  window.closeCartDrawer = closeCartDrawer;
+  window.checkoutViaWhatsApp = checkoutViaWhatsApp;
+  window.clearCart = clearCart;
+
+  renderMenu();
+  updateCartUI();
+</script>
+</body>
+</html>
